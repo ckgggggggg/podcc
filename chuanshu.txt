@@ -1,0 +1,36 @@
+[03/10 21:48:06 d2.utils.env]: Using a generated random seed 6785683
+Config SEED=-1, reset to 42 for reproducibility
+Using fixed random seed: 42
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 20
+Fixed prefix (frozen): average of 15 lines from prunedprompts.txt (n_fixed=7)
+Traceback (most recent call last):
+  File "train.py", line 709, in <module>
+    main(args)
+  File "train.py", line 694, in main
+    trainer = Trainer(cfg)
+  File "train.py", line 220, in __init__
+    super().__init__(cfg)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/detectron2/engine/defaults.py", line 410, in __init__
+    model = self.build_model(cfg)
+  File "train.py", line 235, in build_model
+    model = build_model(cfg)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/detectron2/modeling/meta_arch/build.py", line 22, in build_model
+    model = META_ARCH_REGISTRY.get(meta_arch)(cfg)
+  File "/home/cogdrive/Desktop/OD/modeling/meta_arch.py", line 236, in __init__
+    super().__init__(cfg)
+  File "/home/cogdrive/Desktop/OD/modeling/meta_arch.py", line 77, in __init__
+    scene_text_embed = self.roi_heads.box_predictor.cls_score.model.encode_text(
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/clip/model.py", line 344, in encode_text
+    x = self.token_embedding(text).type(self.dtype)  # [batch_size, n_ctx, d_model]
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/torch/nn/modules/sparse.py", line 162, in forward
+    return F.embedding(
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/torch/nn/functional.py", line 2233, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument index in method wrapper_CUDA__index_select)
+

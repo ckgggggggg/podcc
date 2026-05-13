@@ -1,0 +1,44 @@
+from detectron2.config import  CfgNode as CN
+# 注册/扩展 Detectron2 的配置项（如 CLIP 相关参数）。
+def add_stn_config(cfg):
+    cfg.OFFSET_DOMAIN = ''
+    cfg.OFFSET_FROZENBN = False
+    cfg.OFFSET_DOMAIN_TEXT = ''
+    cfg.OFFSET_NAME = 0  
+    cfg.OFFSET_OPT_INTERVAL = [10]
+    cfg.OFFSET_OPT_ITERS = 0
+    cfg.AUG_PROB = 0.5
+    cfg.DOMAIN_NAME = ""
+    cfg.TEST.EVAL_SAVE_PERIOD  = 5000
+    cfg.INPUT.CLIP_WITH_IMG = False
+    cfg.INPUT.CLIP_RANDOM_CROPS = False
+    cfg.INPUT.IMAGE_JITTER = False
+    cfg.INPUT.RANDOM_CROP_SIZE = 224
+    cfg.MODEL.GLOBAL_GND = False
+    cfg.BASE_YAML = "COCO-Detection/faster_rcnn_R_50_C4_3x.yaml"
+    cfg.MODEL.RENAME = list()
+    cfg.MODEL.CLIP_IMAGE_ENCODER_NAME = 'ViT-B/32'
+    cfg.MODEL.BACKBONE.UNFREEZE  = ['layer3','layer4','attnpool']
+    cfg.MODEL.USE_PROJ = True
+    
+    # 添加 CoOp 可学习提示的配置
+    cfg.MODEL.PROMPT_LEARNER = CN()
+    cfg.MODEL.PROMPT_LEARNER.ENABLED = False  # 是否启用可学习提示
+    cfg.MODEL.PROMPT_LEARNER.N_CTX = 16  # 上下文向量数量
+    cfg.MODEL.PROMPT_LEARNER.CSC = False  # 是否使用类特定上下文
+    cfg.MODEL.PROMPT_LEARNER.CTX_INIT = ""  # 初始化词（可选，如 "a photo of a"）
+    cfg.MODEL.PROMPT_LEARNER.CLASS_TOKEN_POSITION = "end"  # 'middle' or 'end' or 'front'
+    # 固定前缀（不训练）：恶劣天气等，与可学习 ctx 拼成完整 prompt
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX = ""  # 单条固定文本，如 "an image taken on a cloudy day"
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX_FILE = ""  # 或从文件读，如 "prunedprompts.txt"
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX_USE_ALL = False  # 文件多行时 True=对各行 embedding 取平均，False=用第一行
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_ENSEMBLE = False  # 多天气提示集成
+    cfg.MODEL.PROMPT_LEARNER.AGGREGATION = "logsumexp"  # mean / max / logsumexp
+    cfg.MODEL.PROMPT_LEARNER.CONSISTENCY_WEIGHT = 0.0  # 跨天气文本一致性权重
+    cfg.MODEL.PROMPT_LEARNER.DISTILL_WEIGHT = 0.1  # 恶劣天气提示向 anchor 提示蒸馏的权重
+    cfg.MODEL.PROMPT_LEARNER.ANCHOR_PROMPT = ""  # 源域锚点提示，如 "an image taken during the day"
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_CTX_ALPHA = 0.05  # 天气 gate 的初始有效强度，控制只做小修正
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_CTX_STD = 0.005  # 天气残差初始化标准差
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_DELTA_REG_WEIGHT = 0.0  # 天气残差 L2 正则
+
+    

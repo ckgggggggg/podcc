@@ -1,0 +1,36 @@
+from detectron2.config import  CfgNode as CN
+# 娉ㄥ唽/鎵╁睍 Detectron2 鐨勯厤缃」锛堝 CLIP 鐩稿叧鍙傛暟锛夈€?
+def add_stn_config(cfg):
+    cfg.OFFSET_DOMAIN = ''
+    cfg.OFFSET_FROZENBN = False
+    cfg.OFFSET_DOMAIN_TEXT = ''
+    cfg.OFFSET_NAME = 0  
+    cfg.OFFSET_OPT_INTERVAL = [10]
+    cfg.OFFSET_OPT_ITERS = 0
+    cfg.AUG_PROB = 0.5
+    cfg.DOMAIN_NAME = ""
+    cfg.TEST.EVAL_SAVE_PERIOD  = 5000
+    cfg.INPUT.CLIP_WITH_IMG = False
+    cfg.INPUT.CLIP_RANDOM_CROPS = False
+    cfg.INPUT.IMAGE_JITTER = False
+    cfg.INPUT.RANDOM_CROP_SIZE = 224
+    cfg.MODEL.GLOBAL_GND = False
+    cfg.BASE_YAML = "COCO-Detection/faster_rcnn_R_50_C4_3x.yaml"
+    cfg.MODEL.RENAME = list()
+    cfg.MODEL.CLIP_IMAGE_ENCODER_NAME = 'ViT-B/32'
+    cfg.MODEL.BACKBONE.UNFREEZE  = ['layer3','layer4','attnpool']
+    cfg.MODEL.USE_PROJ = True
+    
+    # 娣诲姞 CoOp 鍙涔犳彁绀虹殑閰嶇疆
+    cfg.MODEL.PROMPT_LEARNER = CN()
+    cfg.MODEL.PROMPT_LEARNER.ENABLED = False  # 鏄惁鍚敤鍙涔犳彁绀?    cfg.MODEL.PROMPT_LEARNER.N_CTX = 16  # 涓婁笅鏂囧悜閲忔暟閲?    cfg.MODEL.PROMPT_LEARNER.CSC = False  # 鏄惁浣跨敤绫荤壒瀹氫笂涓嬫枃
+    cfg.MODEL.PROMPT_LEARNER.CTX_INIT = ""  # 鍒濆鍖栬瘝锛堝彲閫夛紝濡?"a photo of a"锛?    cfg.MODEL.PROMPT_LEARNER.CLASS_TOKEN_POSITION = "end"  # 'middle' or 'end' or 'front'
+    # 鍥哄畾鍓嶇紑锛堜笉璁粌锛夛細鎭跺姡澶╂皵绛夛紝涓庡彲瀛︿範 ctx 鎷兼垚瀹屾暣 prompt
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX = ""  # 鍗曟潯鍥哄畾鏂囨湰锛屽 "an image taken on a cloudy day"
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX_FILE = ""  # 鎴栦粠鏂囦欢璇伙紝濡?"prunedprompts.txt"
+    cfg.MODEL.PROMPT_LEARNER.FIXED_PREFIX_USE_ALL = False  # 鏂囦欢澶氳鏃?True=瀵瑰悇琛?embedding 鍙栧钩鍧囷紝False=鐢ㄧ涓€琛?    cfg.MODEL.PROMPT_LEARNER.WEATHER_ENSEMBLE = False  # 澶氬ぉ姘旀彁绀洪泦鎴?    cfg.MODEL.PROMPT_LEARNER.AGGREGATION = "logsumexp"  # mean / max / logsumexp
+    cfg.MODEL.PROMPT_LEARNER.CONSISTENCY_WEIGHT = 0.0  # 璺ㄥぉ姘旀枃鏈竴鑷存€ф潈閲?    cfg.MODEL.PROMPT_LEARNER.DISTILL_WEIGHT = 0.1  # 鎭跺姡澶╂皵鎻愮ず鍚?anchor 鎻愮ず钂搁鐨勬潈閲?    cfg.MODEL.PROMPT_LEARNER.ANCHOR_PROMPT = ""  # 婧愬煙閿氱偣鎻愮ず锛屽 "an image taken during the day"
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_CTX_ALPHA = 0.05  # 澶╂皵 gate 鐨勫垵濮嬫湁鏁堝己搴︼紝鎺у埗鍙仛灏忎慨姝?    cfg.MODEL.PROMPT_LEARNER.WEATHER_CTX_STD = 0.005  # 澶╂皵娈嬪樊鍒濆鍖栨爣鍑嗗樊
+    cfg.MODEL.PROMPT_LEARNER.WEATHER_DELTA_REG_WEIGHT = 0.0  # 澶╂皵娈嬪樊 L2 姝ｅ垯
+
+    

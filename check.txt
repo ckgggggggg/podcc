@@ -1,0 +1,21 @@
+(pdoc38) cogdrive@cogdrive-3090:~/Desktop/OD$ CUDA_VISIBLE_DEVICES=0 python train.py --config-file configs/diverse_weather.yaml
+Config 'configs/diverse_weather.yaml' has no VERSION. Assuming it to be compatible with latest v2.
+Traceback (most recent call last):
+  File "train.py", line 707, in <module>
+    cfg = setup(args)
+  File "train.py", line 64, in setup
+    cfg.merge_from_file(args.config_file)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/detectron2/config/config.py", line 69, in merge_from_file
+    self.merge_from_other_cfg(loaded_cfg)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/fvcore/common/config.py", line 132, in merge_from_other_cfg
+    return super().merge_from_other_cfg(cfg_other)
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/yacs/config.py", line 217, in merge_from_other_cfg
+    _merge_a_into_b(cfg_other, self, self, [])
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/yacs/config.py", line 478, in _merge_a_into_b
+    _merge_a_into_b(v, b[k], root, key_list + [k])
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/yacs/config.py", line 478, in _merge_a_into_b
+    _merge_a_into_b(v, b[k], root, key_list + [k])
+  File "/home/cogdrive/anaconda3/envs/pdoc38/lib/python3.8/site-packages/yacs/config.py", line 491, in _merge_a_into_b
+    raise KeyError("Non-existent config key: {}".format(full_key))
+KeyError: 'Non-existent config key: MODEL.PROMPT_LEARNER.ssFIXED_PREFIX_FILE'
+(pdoc38) cogdrive@cogdrive-3090:~/Desktop/OD$ 

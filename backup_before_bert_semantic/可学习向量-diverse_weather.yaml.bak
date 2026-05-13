@@ -1,0 +1,68 @@
+BASE_YAML: "COCO-Detection/faster_rcnn_R_101_C4_3x.yaml"
+DATASETS:
+        TRAIN: ("daytime_clear_train",)
+        TEST: ('daytime_clear_test',)
+DATALOADER:
+        NUM_WORKERS: 16
+        ASPECT_RATIO_GROUPING: True
+INPUT:
+        MIN_SIZE_TRAIN: (600,700,800)
+        MIN_SIZE_TEST: 600
+        CLIP_RANDOM_CROPS: True
+        RANDOM_CROP_SIZE: 400
+        MAX_SIZE_TRAIN: 1333
+
+SOLVER:
+        BASE_LR: 0.0015
+        # GAMMA: 0.5
+        # 仅保留一组 MAX_ITER / STEPS（YAML 中重复键时后者覆盖前者）
+        MAX_ITER: 4332
+        STEPS: [1444,2888]
+        WARMUP_ITERS: 1000
+        IMS_PER_BATCH: 3
+        CHECKPOINT_PERIOD: 5000
+        WEIGHT_DECAY: 0.0001
+        MOMENTUM: 0.9
+        AMP:
+                ENABLED: True
+MODEL:
+        BACKBONE:
+                NAME: ClipRN101
+                FREEZE_AT: 2
+                UNFREEZE:
+                - layer3
+                - layer4
+                - attnpool
+        PROMPT_LEARNER:
+                ENABLED: True
+                N_CTX: 4
+                CSC: False
+                CTX_INIT: "a photo of a"
+                CLASS_TOKEN_POSITION: "end"
+                FIXED_PREFIX_FILE: "prunedprompts.txt"
+                WEATHER_ENSEMBLE: True
+                AGGREGATION: "logsumexp"
+                CONSISTENCY_WEIGHT: 0.01
+                DISTILL_WEIGHT: 0.1
+                ANCHOR_PROMPT: "an image taken during the day"
+                WEATHER_CTX_ALPHA: 0.05
+                WEATHER_CTX_STD: 0.005
+                WEATHER_DELTA_REG_WEIGHT: 0.0005
+        WEIGHTS: ""
+        CLIP_IMAGE_ENCODER_NAME: 'RN101'
+        META_ARCHITECTURE: 'ClipRCNNWithClipBackboneTrainable'
+
+        PROPOSAL_GENERATOR:
+                NAME: 'SBRPN'
+        ROI_HEADS:
+                NAME: 'ClipRes5ROIHeadsAttn'        
+                NUM_CLASSES: 7
+                POSITIVE_FRACTION: 0.25
+                BATCH_SIZE_PER_IMAGE: 512
+
+TEST:
+        EVAL_SAVE_PERIOD: 5000
+
+OUTPUT_DIR: "all_outs/diverse_weather"
+VIS_PERIOD: 5000
+

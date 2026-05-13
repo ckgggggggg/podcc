@@ -1,0 +1,13 @@
+datasets/
+pretrained/
+all-outs1/
+all_outs2/
+all_outs3/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+*.egg
+*.pyc
+*.safetensors
+.DS_Store
+nohup.out
